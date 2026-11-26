@@ -139,6 +139,8 @@ def main() -> None:
     from detectors import build_detector
     from trackers.deepsort_tracker import DeepSORTTracker
     import torch
+import utils.transport
+import utils.session
     torch.set_num_threads(int((cfg.get("video") or {}).get("threads") or os.cpu_count() or 4))
 
     detector = build_detector(cfg["detector"])
